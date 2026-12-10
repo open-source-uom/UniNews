@@ -99,6 +99,9 @@ class Database:
 
         return new_articles
 
+    
+
+
     def trim(self, max_articles: int) -> int:
         """Keep the newest max_articles. Returns how many were removed."""
         with self.connection:
@@ -117,6 +120,25 @@ class Database:
 
         return cursor.rowcount
 
+    def delete_irrelevant(self, uni_name: str) -> int:
+        """Removes the articles that have nothing to do with the university the user chose"""
+        if uni_name!="all":
+            with self.connection:
+                irrelevant = self.connection.execute(
+                    """
+                    SELECT link FROM articles
+                    WHERE publisher != ?
+                    """, [uni_name]
+                )
+                for ir in irrelevant:
+                    self.connection.execute(
+                        """INSERT INTO removed_links(link) VALUES (?)""", ir)
+                cursor = self.connection.execute(
+                    "DELETE FROM articles WHERE link IN (SELECT link FROM removed_links)"
+                )
+            return cursor.rowcount
+        return 0
+    
     def clear(self) -> None:
         """Delete everything, so the next refresh fetches all articles again."""
         with self.connection:
@@ -256,3 +278,5 @@ def build_where(
 
 def escape_like(text: str) -> str:
     return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+

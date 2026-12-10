@@ -254,12 +254,15 @@ class UniNewsWindow(QMainWindow):
 
     def on_fetch_finished(self, results: list[FetchResult]) -> None:
         self.last_results = results
+        self.home_university = config.home_university(self.settings)
 
         new_articles = []
 
         for result in results:
             new_articles.extend(self.database.save_articles(result.articles))
 
+       
+       
         removed = self.database.trim(int(self.settings["max_cached_articles"]))
 
         self.finish_refresh(results, len(new_articles), removed)
@@ -319,6 +322,8 @@ class UniNewsWindow(QMainWindow):
             self.library.set_page_size(self.settings["page_size"])
             self.apply_theme()
             self.apply_refresh_timer()
+            self.database.delete_irrelevant(self.home_university)
+
             self.database.trim(int(self.settings["max_cached_articles"]))
 
             if i18n.set_language(self.settings.get("language")) != previous_language:
