@@ -319,6 +319,9 @@ class UniNewsWindow(QMainWindow):
                 self.home_university = config.home_university(self.settings)
                 self.library.set_filter(category=None, publisher=None, source=None)
                 self.sidebar.select(("", "", ""))
+                # fetch articles only from the chosen university
+                self.database.clear()
+                self.refresh()
 
             self.library.set_page_size(self.settings["page_size"])
             self.apply_theme()
