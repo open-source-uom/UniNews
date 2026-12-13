@@ -28,6 +28,7 @@ from uninews.ui.pagination import Pagination
 from uninews.ui.settings_dialog import SettingsDialog
 from uninews.ui.sidebar import Sidebar
 from uninews.ui.theme import stylesheet
+from uninews.ui.labels import initialism
 
 
 class UniNewsWindow(QMainWindow):
@@ -236,7 +237,10 @@ class UniNewsWindow(QMainWindow):
             return
 
         try:
-            fetchers = load_fetchers(config.PUBLISHERS_DIR)
+            if not self.home_university == "":
+                fetchers = load_fetchers(config.PUBLISHERS_DIR/f"{initialism(self.home_university)}.json")
+            else:
+                fetchers = load_fetchers(config.PUBLISHERS_DIR)
         except (OSError, ValueError) as error:
             QMessageBox.critical(self, tr("fetch.load_error"), str(error))
             return
