@@ -5,7 +5,7 @@ from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayou
 
 from uninews.article import Article
 from uninews.i18n import tr
-from uninews.ui.labels import initials, shorten_source
+from uninews.ui.labels import initialism, shorten_source
 
 SUMMARY_LIMIT = 230
 
@@ -34,7 +34,7 @@ class ArticleCard(QFrame):
         layout.addLayout(self.build_content(), stretch=1)
 
     def build_image(self) -> QLabel:
-        image = QLabel(initials(self.article.publisher))
+        image = QLabel(initialism(self.article.publisher))
         image.setObjectName("ArticleImage")
         image.setFixedSize(132, 92)
         image.setAlignment(Qt.AlignmentFlag.AlignCenter)

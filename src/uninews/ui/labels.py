@@ -1,11 +1,18 @@
 """Turning long publisher and source names into short display labels."""
 
 
+UNIVERSITY_INITIALS = {
+    #Full university names with their acronyms
+    "University of Macedonia": "UOM",
+    "Democritus University of Thrace": "DUTH",
+    "Aristotle University of Thessaloniki": "AUTH",
+    "University of Western Macedonia": "UOWM",
+    "MIT": "MIT"
+}
+
 def initialism(name: str) -> str:
     """"University of Western Macedonia" -> "UoWM" (as the sources name themselves)."""
-    return "".join(
-        word[0].upper() if word[0].isupper() else word[0] for word in name.split()
-    )
+    return UNIVERSITY_INITIALS[name]
 
 
 def initials(name: str) -> str:
