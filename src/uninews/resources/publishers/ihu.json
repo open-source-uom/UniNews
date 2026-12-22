@@ -1,0 +1,106 @@
+{
+  "publisher": "International Hellenic University",
+  "category": "university",
+  "defaults": {
+    "type": "rss"
+  },
+  "sources": [
+    {
+      "label": "IHU Main News",
+      "url": "https://www.ihu.gr/feed"
+    },
+    {
+      "label":"IHU Department of Supply Chain Management",
+      "url":"https://logistics.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Organisation Management, Marketing and Tourism",
+      "url":"https://ommt.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Accounting and Information Systems",
+      "url":"https://www.accis.ihu.gr/en/feed/"
+    },
+    {
+      "label":"IHU Department of Economic Sciences",
+      "url":"https://www.es.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Business Administration",
+      "url":"https://www.ba.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Agriculture",
+      "url":"https://www.agro.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Food Science and Technology",
+      "url":"https://www.food.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Biomedical Sciences",
+      "url":"https://www.bmsc.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Nutritional Sciences and Dietetics",
+      "url":"https://nutr.ihu.gr/el/news/feed/"
+    },
+    {
+      "label":"IHU Department of Midwifery",
+      "url":"https://www.ihu.gr/tmima-maieftikis/feed"
+    },
+    {
+      "label":"IHU Department of Nursing",
+      "url":"https://www.nurse.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Physiotherapy",
+      "url":"https://phys.ihu.gr/feed"
+    },
+    {
+      "label":"IHU Department of Early Childhood Care & Education",
+      "url":"https://ecec.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Library, Archival & Information Studies",
+      "url":"https://www.lisa.ihu.gr/feed"
+    },
+    {
+      "label":"IHU Department of Creative Design and Clothing",
+      "url":"https://cdc.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Interior Architecture",
+      "url":"https://www.ia.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Industrial Engineering and Management",
+      "url":"https://www.iem.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Environmental Engineering",
+      "url":"https://www.env.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Information and Electronic Engineering",
+      "url":"https://www.iee.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Computer, Informatics and Telecommunications Engineering",
+      "url":"https://www.ict.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Mechanical Engineering",
+      "url":"https://www.mech.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Surveying & Geoinformatics Engineering",
+      "url":"https://www.topogeo.ihu.gr/feed/"
+    },
+    {
+      "label":"IHU Department of Civil Engineering",
+      "url":"https://www.civil.ihu.gr/feed/"
+    }
+
+  ]
+}
