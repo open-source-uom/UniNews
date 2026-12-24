@@ -30,12 +30,51 @@ MONTH_DAY_YEAR = re.compile(r"\b([^\W\d_]{3,})\.?\s+(\d{1,2}),?\s+(\d{4})\b")
 TIME = re.compile(r"\b(\d{1,2}):(\d{2})(?::(\d{2}))?\b")
 
 
-def parse_date(text: str | None) -> str | None:
-    """Return a sortable date string, or None if the text isn't recognised."""
+def compile_date_format(date_format: str) -> re.Pattern[str]:
+    """Compile a source's "date_format", or raise ValueError saying what is wrong with it.
+
+    It is a regular expression with the named groups "day", "month" and "year",
+    all numbers, and optionally "hour", "minute" and "second".
+    """
+    pattern: re.Pattern[str]
+    missing: list[str]
+
+    if not isinstance(date_format, str):
+        raise ValueError("'date_format' must be a string")  # noqa: TRY004
+
+    try:
+        pattern = re.compile(date_format)
+    except re.error as error:
+        raise ValueError(f"'date_format' is not a valid regular expression: {error}") from error
+
+    missing = [name for name in ("day", "month", "year") if name not in pattern.groupindex]
+
+    if missing:
+        raise ValueError(f"'date_format' has no group named {', '.join(missing)}")
+
+    return pattern
+
+
+def parse_date(text: str | None, date_format: re.Pattern[str] | None = None) -> str | None:
+    """Return a sortable date string, or None if the text isn't recognised.
+
+    With a date_format (see compile_date_format), only that format is tried:
+    guessing could silently swap day and month.
+    """
+    parsed: datetime | None
+
     text = (text or "").strip()
 
     if not text:
         return None
+
+    if date_format is not None:
+        parsed = _parse_custom(text, date_format)
+
+        if parsed is None:
+            return None
+        else:
+            return to_sortable(parsed)
 
     for parser in (_parse_iso, _parse_rfc822, _parse_numeric, _parse_words):
         parsed = parser(text)
@@ -54,6 +93,29 @@ def to_sortable(value: datetime) -> str:
     if value.tzinfo is not None:
         value = value.astimezone(UTC).replace(tzinfo=None)
     return value.strftime(SORTABLE_FORMAT)
+
+
+def _parse_custom(text: str, pattern: re.Pattern[str]) -> datetime | None:
+    """Read a date with a source's own pattern, or return None if it doesn't fit."""
+    parts: dict[str, str | None]
+    match = pattern.search(text)
+
+    if not match:
+        return None
+
+    parts = match.groupdict()
+
+    try:
+        return datetime(  # noqa: DTZ001
+            int(parts["year"]),
+            int(parts["month"]),
+            int(parts["day"]),
+            int(parts.get("hour") or 0),
+            int(parts.get("minute") or 0),
+            int(parts.get("second") or 0),
+        )
+    except (TypeError, ValueError):
+        return None
 
 
 def _parse_iso(text: str) -> datetime | None:

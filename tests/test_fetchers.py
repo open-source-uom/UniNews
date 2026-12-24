@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import pytest
 
-from uninews.fetchers import load_fetchers
+from uninews.fetchers import Article, load_fetchers
 from uninews.fetchers.base import Fetcher, FetcherError
 
 from uninews.config import PUBLISHERS_DIR
@@ -48,6 +48,22 @@ def test_saved_page_parses(label, fixture):
 
     assert items, "no items found: selectors or parser broke"
     assert all(item["title"] and item["link"] for item in items)
+
+
+def test_source_date_format_is_used():
+    """The Italian department's date_format reaches the fetched article."""
+    articles: list[Article]
+    source = find_source("AUTh Italian Language and Literature")
+    page = (
+        '<div class="views-row"><h2 class="node__title"><a href="/news/1">News</a></h2>'
+        '<div class="node__author-info"><span><span>admin</span>'
+        "<span>Πέμ, 11/05/2026 - 08:40</span></span></div></div>"
+    )
+
+    with patch.object(Fetcher, "get_html", return_value=page):
+        articles = source.fetch()
+
+    assert articles[0].published_at == "2026-11-05 08:40:00"
 
 
 BOT_CHECK_PAGE = """<!DOCTYPE html><html><head><title>Loading...</title>

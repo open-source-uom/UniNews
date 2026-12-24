@@ -7,7 +7,7 @@ from urllib.parse import urljoin
 import requests
 
 from uninews.article import Article
-from uninews.dates import parse_date
+from uninews.dates import compile_date_format, parse_date
 from uninews.text import clean_text
 
 
@@ -48,6 +48,9 @@ class Fetcher(ABC):
         self.config = config
         self.label: str = config["label"]
         self.url: str = config["url"]
+        self.date_format = (
+            compile_date_format(config["date_format"]) if "date_format" in config else None
+        )
 
     def __repr__(self) -> str:
         return f"{type(self).__name__}({self.publisher!r}, {self.label!r})"
@@ -89,7 +92,7 @@ class Fetcher(ABC):
                     title=title,
                     link=link,
                     published=published,
-                    published_at=parse_date(published),
+                    published_at=parse_date(published, self.date_format),
                     summary=clean_text(raw.get("summary")),
                     image_url=urljoin(self.url, image_url) if image_url else "",
                 )
