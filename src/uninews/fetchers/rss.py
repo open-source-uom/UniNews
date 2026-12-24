@@ -7,7 +7,7 @@ from uninews.fetchers.base import Fetcher
 
 
 class RssFetcher(Fetcher):
-    """JSON keys: label, url"""
+    """JSON keys: label, url; optional date_format"""
 
     fetcher_type = "rss"
 
