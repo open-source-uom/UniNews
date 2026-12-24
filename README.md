@@ -132,10 +132,23 @@ inside it.
 | `item_selector` | Repeating element, one per article |
 | `title_selector` | The title link inside an item |
 | `date_selector`, `summary_selector`, `image_selector` | Optional |
+| `date_format` | Optional, any source type: how to read an unusual date (see below) |
 | `pages`, `page_url` | Pagination; `{url}` and `{page}` are substituted |
 | `enabled` | Set to `false` to park a source without deleting it |
 
 Comma-separated selectors are tried left to right, and the first match wins.
+
+Most date formats are recognised automatically, with numbers read day first. If a
+site writes dates differently, give its source a `date_format`: a regular
+expression with the named groups `day`, `month` and `year` (all numbers), and
+optionally `hour`, `minute` and `second`. For `Πέμ, 11/19/2026 - 08:40`:
+
+```json
+"date_format": "(?P<month>\\d{1,2})/(?P<day>\\d{1,2})/(?P<year>\\d{4})\\s*-\\s*(?P<hour>\\d{1,2}):(?P<minute>\\d{2})"
+```
+
+Backslashes are doubled because this is JSON. A source with a `date_format` uses
+only that format: a date that doesn't match is treated as unknown.
 
 Check your work before opening the app:
 

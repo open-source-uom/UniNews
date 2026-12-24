@@ -15,7 +15,8 @@ class HtmlFetcher(Fetcher):
     required: label, url, item_selector, title_selector
     optional: date_selector, summary_selector, image_selector (default "img"),
               pages (default 1), page_url (needed when pages > 1,
-              e.g. "{url}?pn={page}" or "{url}/page/{page}/")
+              e.g. "{url}?pn={page}" or "{url}/page/{page}/"),
+              date_format (see uninews.dates.compile_date_format)
 
     Comma-separated title/date/summary/image selectors are tried left to right:
     the first one that matches wins. (Plain CSS would pick whichever element
